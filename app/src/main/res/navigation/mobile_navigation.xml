@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/navigation_mostrar_contactos">
+
+    <fragment
+        android:id="@+id/navigation_registrar_contacto"
+        android:name="torres.victor.pre_examen.RegistrarContactoFragment"
+        android:label="Registrar Contacto"
+        tools:layout="@layout/fragment_registrar_contacto" />
+
+    <fragment
+        android:id="@+id/navigation_mostrar_contactos"
+        android:name="torres.victor.pre_examen.MostrarContactosFragment"            android:label="Contactos"
+        tools:layout="@layout/fragment_mostrar_contactos" >
+        <action
+            android:id="@+id/action_mostrarContactosFragment_to_detalleContactoFragment"
+            app:destination="@id/navigation_detalle_contacto" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_detalle_contacto"
+        android:name="torres.victor.pre_examen.DetalleContactoFragment"
+        android:label="Detalle del Contacto"
+        tools:layout="@layout/fragment_detalle_contacto" >
+        <argument
+            android:name="contactoId"
+            app:argType="integer"
+            android:defaultValue="-1" /> <!-- Un ID para identificar el contacto -->
+    </fragment>
+</navigation>
+    
